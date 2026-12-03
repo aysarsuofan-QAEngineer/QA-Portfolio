@@ -1,3 +1,4 @@
+[Test-Execution.md](https://github.com/user-attachments/files/35802531/Test-Execution.md)
 # Test Execution Report
 
 ## Application Information
@@ -7,6 +8,7 @@
 - **Module:** Login
 - **Test Type:** Functional, Negative, UI, Usability, and Validation Testing
 - **Execution Date:** Sample Data
+- **Execution Status:** Illustrative sample only — not verified against the live application
 
 ## Execution Summary
 
@@ -22,11 +24,11 @@
 
 **Fail Rate:** 14.29%
 
-**Overall Result:** Completed – Issues Found
+**Overall Result:** Sample Execution Completed – Issues for Investigation
 
 ## Test Execution Details
 
-| Test Case ID | Test Scenario | Actual Result | Status |
+| Test Case ID | Test Scenario | Actual Result (Sample) | Status |
 |---|---|---|---|
 | TC-001 | Login with valid credentials | Redirected to Products page | Pass |
 | TC-002 | Login with valid credentials using Enter key | Login successful | Pass |
@@ -39,7 +41,7 @@
 | TC-009 | Login with empty username and password | Validation error displayed | Pass |
 | TC-010 | Login with empty username | Username validation error displayed | Pass |
 | TC-011 | Login with empty password | Password validation error displayed | Pass |
-| TC-012 | Login with username containing only spaces | Login rejected | Pass |
+| TC-012 | Login with username containing only spaces | Sample result indicates the input was not handled as expected | Fail |
 | TC-013 | Login with password containing only spaces | Login rejected | Pass |
 | TC-014 | Login with username containing special characters | Login rejected | Pass |
 | TC-015 | Login with password containing special characters | Login rejected | Pass |
@@ -50,7 +52,7 @@
 | TC-020 | Password field accepts long input | Field handles long input | Pass |
 | TC-021 | Username retained after failed login | Username remains populated | Pass |
 | TC-022 | Password behavior after failed login | Password field behavior as expected | Pass |
-| TC-023 | Leading and trailing spaces in username | Input handled consistently | Fail |
+| TC-023 | Leading and trailing spaces in username | Sample result indicates inconsistent handling | Fail |
 | TC-024 | Login page elements displayed | All required elements visible | Pass |
 | TC-025 | Username field placeholder | Expected placeholder displayed | Pass |
 | TC-026 | Password field placeholder | Expected placeholder displayed | Pass |
@@ -60,20 +62,34 @@
 | TC-030 | Login page layout on browser resize | Elements remain visible and usable | Pass |
 | TC-031 | Navigation after successful login | Redirected to Products page | Pass |
 | TC-032 | Login page reload behavior | Page reloads correctly | Pass |
-| TC-033 | Browser back navigation after login | Previous page displays an inconsistent state | Fail |
-| TC-034 | Direct access to Products page without login | Protected page accessible without authentication | Fail |
-| TC-035 | Access Products page after logging out | Previous session remains accessible | Fail |
+| TC-033 | Browser back navigation after login | Sample result indicates an inconsistent previous-page state | Fail |
+| TC-034 | Direct access to Products page without login | Sample result indicates protected content may be accessible | Fail |
+| TC-035 | Access Products page after logging out | Sample result indicates previously viewed content may remain accessible | Fail |
 
 ## Failed Test Cases Summary
 
 | Test Case ID | Issue Description | Severity |
 |---|---|---|
-| TC-023 | Leading and trailing spaces are not handled as expected | Medium |
-| TC-033 | Browser back navigation causes an inconsistent application state | Medium |
-| TC-034 | Products page can be accessed without authentication | Critical |
-| TC-035 | Protected content remains accessible after logout | Critical |
-| TC-012 | Username containing only spaces is accepted or handled incorrectly | Medium |
+| TC-012 | Username containing only whitespace may not be rejected correctly | To Be Confirmed |
+| TC-023 | Leading/trailing whitespace handling may be inconsistent | To Be Confirmed |
+| TC-033 | Browser back navigation may show an inconsistent page state | To Be Confirmed |
+| TC-034 | Direct navigation may expose the Products page without an authenticated session | To Be Confirmed |
+| TC-035 | Previously viewed content may remain visible after logout through browser navigation/cache | To Be Confirmed |
 
-## Defects
+## Defect References
 
-Five failed test
+The five sample failures are documented as illustrative reports in the [Bug Reports](../Bug-Reports/README.md) section:
+
+- BUG-001 — TC-012: Username containing only whitespace
+- BUG-002 — TC-023: Leading/trailing spaces in username
+- BUG-003 — TC-033: Browser back navigation after login
+- BUG-004 — TC-034: Direct access to Products page without authentication
+- BUG-005 — TC-035: Previously viewed content after logout
+
+## Important Notes
+
+- All execution results in this file are sample data for portfolio demonstration.
+- No claim is made that these behaviors have been reproduced in the live application.
+- The actual result, severity, and priority of each potential defect must be confirmed through execution and evidence collection.
+- For TC-034 and TC-035, distinguish server-side authorization failure from browser cache/back-forward behavior before classifying the issue as a security defect.
+- Do not present these sample results as verified project or production findings.
