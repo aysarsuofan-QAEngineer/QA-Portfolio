@@ -1,4 +1,3 @@
-
 # Test Execution Report
 
 ## Application Information
