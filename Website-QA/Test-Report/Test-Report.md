@@ -1,40 +1,75 @@
-
 # Test Report
 
-## Project Information
+## 1. Project Information
 
 - **Application:** SauceDemo
 - **Application URL:** https://www.saucedemo.com/
 - **Tested Module:** Login
-- **Test Type:** Functional Testing
-- **Execution Date:** 26 November 2026
+- **Testing Type:** Functional, Negative, UI, Usability, and Validation Testing
+- **Execution Date:** Sample Data
 
-## Test Summary
+## 2. Test Scope
+
+The testing scope covered the Login module, including:
+
+- Valid and invalid login credentials
+- Empty input validation
+- Locked-out user behavior
+- Username and password field validation
+- Password masking
+- Login page UI elements
+- Error message handling
+- Browser navigation
+- Session management and access control
+
+## 3. Test Execution Summary
 
 | Metric | Result |
 |---|---:|
-| Total Test Cases | 6 |
-| Passed | 6 |
-| Failed | 0 |
+| Total Test Cases | 35 |
+| Passed | 30 |
+| Failed | 5 |
 | Blocked | 0 |
-| Pass Rate | 100% |
+| Not Executed | 0 |
+| Pass Rate | 85.71% |
+| Fail Rate | 14.29% |
 
-## Test Result
+## 4. Test Results
 
-**Overall Status: PASS**
+**Overall Status: Completed – Issues Found**
 
-All six documented login test cases passed during execution. The tested scenarios covered valid credentials, invalid username and password, empty fields, locked-out user behavior, and password masking.
+The sample execution results indicate that 30 test cases passed and 5 test cases failed.
 
-## Defects
+The failed scenarios relate to:
 
-No defects were reported during this test execution.
+- Username input validation
+- Browser back navigation
+- Access control without authentication
+- Session behavior after logout
 
-## Scope and Limitations
+## 5. Defect Summary
 
+| Category | Count |
+|---|---:|
+| Total Failed Test Cases | 5 |
+| Critical | 2 |
+| Medium | 3 |
+| Low | 0 |
+
+The failed scenarios require further investigation and should be documented individually in the Bug Reports section.
+
+## 6. Risks and Limitations
+
+- Results are sample data created for portfolio demonstration.
+- Actual application behavior has not been verified for all 35 scenarios.
+- Failed scenarios require reproduction and investigation.
+- No screenshots or execution evidence have been attached.
 - Testing was limited to the Login module.
-- The remaining application modules were not included in this execution.
-- Screenshots or other execution evidence were not provided.
 
-## Conclusion
+## 7. Conclusion
 
-Based on the six executed test cases, the Login module passed the documented functional checks. Further testing is required to assess the rest of the application.
+Based on the sample execution data, the Login test suite achieved an 85.71% pass rate.
+
+Five test cases were marked as failed, highlighting potential areas requiring further investigation, particularly input validation, navigation, and session security.
+
+**Note:** These results are illustrative and must not be presented as verified application test results.
