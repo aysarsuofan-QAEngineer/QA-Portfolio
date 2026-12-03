@@ -1,0 +1,242 @@
+# BUG-001: Username Containing Only Whitespace Is Not Handled as Expected
+
+- **Related Test Case:** TC-012
+- **Module:** Login
+- **Environment:** Not recorded — sample report
+- **Severity:** To Be Confirmed
+- **Priority:** To Be Confirmed
+- **Status:** Not Verified
+- **Evidence:** Not attached
+
+## Description
+
+[Sample] The login form may not handle a username containing only whitespace according to the expected input-validation behavior.
+
+## Preconditions
+
+- The SauceDemo login page is open.
+- The user is logged out.
+
+## Steps to Reproduce
+
+1. Open https://www.saucedemo.com/.
+2. Enter one or more spaces in the Username field.
+3. Enter any value in the Password field.
+4. Click the Login button.
+
+## Expected Result
+
+The application should reject a username that contains only whitespace and display an appropriate validation or login error message.
+
+## Actual Result (Sample)
+
+The sample execution record marks this scenario as failed. The exact observed behavior has not been captured or verified.
+
+## Investigation Notes
+
+Confirm whether the form trims whitespace, rejects the input, or sends it to authentication. Record the exact message and resulting page state.
+
+## Evidence
+
+Pending actual reproduction and screenshot/recording.
+
+# BUG-002: Leading and Trailing Spaces in Username Are Handled Inconsistently
+
+- **Related Test Case:** TC-023
+- **Module:** Login
+- **Environment:** Not recorded — sample report
+- **Severity:** To Be Confirmed
+- **Priority:** To Be Confirmed
+- **Status:** Not Verified
+- **Evidence:** Not attached
+
+## Description
+
+[Sample] A username entered with leading or trailing spaces may not be processed consistently by the login form.
+
+## Preconditions
+
+- The SauceDemo login page is open.
+- A valid username and password are available for testing.
+
+## Steps to Reproduce
+
+1. Open https://www.saucedemo.com/.
+2. Enter a valid username with a leading space or trailing space.
+3. Enter the corresponding password.
+4. Click the Login button.
+5. Repeat the test with the space at the other end of the username.
+
+## Expected Result
+
+The application should handle surrounding whitespace consistently according to the defined input-validation rules. The behavior should be predictable and clearly communicated.
+
+## Actual Result (Sample)
+
+The sample execution record marks this scenario as failed. The exact observed behavior has not been captured or verified.
+
+## Investigation Notes
+
+Test leading and trailing spaces separately. Do not assume that trimming is required unless it is part of the expected product behavior. Keep this scenario distinct from TC-012, which tests an input consisting entirely of whitespace.
+
+## Evidence
+
+Pending actual reproduction and screenshot/recording.
+
+# BUG-003: Browser Back Navigation May Display an Inconsistent Page State After Login
+
+- **Related Test Case:** TC-033
+- **Module:** Login / Navigation
+- **Environment:** Not recorded — sample report
+- **Severity:** To Be Confirmed
+- **Priority:** To Be Confirmed
+- **Status:** Not Verified
+- **Evidence:** Not attached
+
+## Description
+
+[Sample] Using the browser Back button after a successful login may display a page state that is inconsistent with the current authentication session.
+
+## Preconditions
+
+- The user is logged out.
+- The SauceDemo login page is open.
+- Valid test credentials are available.
+
+## Steps to Reproduce
+
+1. Open https://www.saucedemo.com/.
+2. Log in using valid credentials.
+3. Confirm that the Products page is displayed.
+4. Click the browser Back button.
+5. Observe the displayed page and available actions.
+
+## Expected Result
+
+The application should maintain a consistent navigation and authentication state. Any displayed page should behave consistently with the current session.
+
+## Actual Result (Sample)
+
+The sample execution record describes an inconsistent previous-page state. The exact behavior has not been captured or verified.
+
+## Investigation Notes
+
+Record the exact URL and page content after pressing Back. Check whether the browser returns to the login page, restores a cached page, or changes the authenticated session.
+
+## Evidence
+
+Pending actual reproduction and screenshot/recording.
+
+# BUG-004: Products Page May Be Accessible Through a Direct URL Without Authentication
+
+- **Related Test Case:** TC-034
+- **Module:** Authentication / Access Control
+- **Environment:** Not recorded — sample report
+- **Severity:** To Be Confirmed
+- **Priority:** To Be Confirmed
+- **Status:** Not Verified
+- **Evidence:** Not attached
+
+## Description
+
+[Sample] A user who is not authenticated may be able to open the Products page by navigating directly to its URL.
+
+## Preconditions
+
+- The user is logged out.
+- No authenticated session is active.
+
+## Steps to Reproduce
+
+1. Open a new browser session or clear the existing session.
+2. Do not log in.
+3. Enter the Products page URL directly in the address bar.
+4. Press Enter.
+5. Check whether protected content is displayed and whether the application redirects to login.
+
+## Expected Result
+
+Unauthenticated users should not be able to access protected application content. The application should redirect the user to the login page or deny access.
+
+## Actual Result (Sample)
+
+The sample execution record marks this scenario as failed. Direct access has not been reproduced or verified.
+
+## Investigation Notes
+
+Verify access in a clean session. Confirm whether protected data is actually returned by the application or whether only a client-side shell is displayed. Do not classify this as a confirmed security vulnerability without evidence of unauthorized access to protected content.
+
+## Evidence
+
+Pending actual reproduction, URL capture, and screenshot/recording.
+
+# BUG-005: Previously Viewed Products Content May Remain Visible After Logout
+
+- **Related Test Case:** TC-035
+- **Module:** Authentication / Session Management
+- **Environment:** Not recorded — sample report
+- **Severity:** To Be Confirmed
+- **Priority:** To Be Confirmed
+- **Status:** Not Verified
+- **Evidence:** Not attached
+
+## Description
+
+[Sample] After logging out, using browser navigation may display previously viewed Products content.
+
+## Preconditions
+
+- The user has a valid account.
+- The user can access the Products page.
+
+## Steps to Reproduce
+
+1. Open https://www.saucedemo.com/.
+2. Log in using valid credentials.
+3. Confirm that the Products page is displayed.
+4. Log out using the application's logout function.
+5. Use the browser Back button.
+6. Check whether protected content is visible and whether it can still be accessed or used.
+
+## Expected Result
+
+After logout, the authenticated session should be invalidated. Protected content and actions should not remain accessible to the logged-out user.
+
+## Actual Result (Sample)
+
+The sample execution record indicates that previously viewed content may remain accessible. This behavior has not been reproduced or verified.
+
+## Investigation Notes
+
+Distinguish a browser-restored cached visual page from an actual active session. Refresh the page and attempt a protected action. Confirm that server-side requests are rejected after logout before reporting an access-control defect.
+
+## Evidence
+
+Pending actual reproduction and screenshot/recording.
+
+# Bug Reports
+
+This folder contains five **illustrative sample bug reports** linked to the sample Login test execution.
+
+> **Important:** These reports are portfolio examples, not confirmed defects. The reported behavior, severity, and priority must be verified against the application before being treated as actual findings.
+
+| Bug ID | Related Test Case | Title | Verification Status |
+|---|---|---|---|
+| BUG-001 | TC-012 | Username containing only whitespace is not handled as expected | Not Verified |
+| BUG-002 | TC-023 | Leading and trailing spaces in username are handled inconsistently | Not Verified |
+| BUG-003 | TC-033 | Browser Back navigation may display an inconsistent page state after login | Not Verified |
+| BUG-004 | TC-034 | Products page may be accessible through a direct URL without authentication | Not Verified |
+| BUG-005 | TC-035 | Previously viewed Products content may remain visible after logout | Not Verified |
+
+## Report Template
+
+Each report includes a title, environment, preconditions, steps to reproduce, expected result, sample actual result, severity/priority status, and evidence status.
+
+## Verification Guidance
+
+- Re-run each scenario on the live application.
+- Record the browser, operating system, and test date.
+- Capture screenshots or a short recording.
+- Replace sample actual results with observed behavior.
+- Assign severity and priority only after confirming impact.
+- For BUG-004 and BUG-005, verify whether the issue is a server-side authorization failure or only browser cache/back-forward behavior.
