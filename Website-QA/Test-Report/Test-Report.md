@@ -1,3 +1,4 @@
+[Test-Report.md](https://github.com/user-attachments/files/35802555/Test-Report.md)
 # Test Report
 
 ## 1. Project Information
@@ -7,6 +8,7 @@
 - **Tested Module:** Login
 - **Testing Type:** Functional, Negative, UI, Usability, and Validation Testing
 - **Execution Date:** Sample Data
+- **Report Status:** Illustrative portfolio sample — not verified against the live application
 
 ## 2. Test Scope
 
@@ -36,40 +38,46 @@ The testing scope covered the Login module, including:
 
 ## 4. Test Results
 
-**Overall Status: Completed – Issues Found**
+**Overall Status: Sample Execution Completed – Issues for Investigation**
 
-The sample execution results indicate that 30 test cases passed and 5 test cases failed.
+The illustrative execution data records 30 passed test cases and 5 failed test cases.
 
-The failed scenarios relate to:
+The five sample failures are:
 
-- Username input validation
-- Browser back navigation
-- Access control without authentication
-- Session behavior after logout
+| Test Case | Bug Report | Scenario |
+|---|---|---|
+| TC-012 | BUG-001 | Username containing only whitespace |
+| TC-023 | BUG-002 | Leading/trailing spaces in username |
+| TC-033 | BUG-003 | Browser back navigation after login |
+| TC-034 | BUG-004 | Direct access to Products page without authentication |
+| TC-035 | BUG-005 | Previously viewed content after logout |
 
 ## 5. Defect Summary
 
 | Category | Count |
 |---|---:|
-| Total Failed Test Cases | 5 |
-| Critical | 2 |
-| Medium | 3 |
-| Low | 0 |
+| Sample Failed Test Cases | 5 |
+| Confirmed Defects | 0 |
+| Defects Requiring Verification | 5 |
+| Confirmed Critical | 0 |
+| Confirmed Medium | 0 |
+| Confirmed Low | 0 |
 
-The failed scenarios require further investigation and should be documented individually in the Bug Reports section.
+The five reports are illustrative examples only. Severity and priority have not been confirmed because the reported behavior has not been reproduced and supported with evidence.
 
 ## 6. Risks and Limitations
 
 - Results are sample data created for portfolio demonstration.
 - Actual application behavior has not been verified for all 35 scenarios.
-- Failed scenarios require reproduction and investigation.
-- No screenshots or execution evidence have been attached.
-- Testing was limited to the Login module.
+- The five potential issues require reproduction and investigation.
+- No screenshots, recordings, or execution evidence have been attached.
+- Testing scope is limited to the Login module.
+- Browser cache behavior must be distinguished from server-side authorization when investigating TC-034 and TC-035.
 
 ## 7. Conclusion
 
-Based on the sample execution data, the Login test suite achieved an 85.71% pass rate.
+Based on the illustrative sample data, the Login test suite has an 85.71% pass rate, with five scenarios marked for further investigation.
 
-Five test cases were marked as failed, highlighting potential areas requiring further investigation, particularly input validation, navigation, and session security.
+These figures demonstrate how test execution results and defect reports can be documented. They are not verified findings about the live SauceDemo application.
 
-**Note:** These results are illustrative and must not be presented as verified application test results.
+**Note:** Do not present these results as actual testing outcomes until the test cases have been executed and the findings have been reproduced.
